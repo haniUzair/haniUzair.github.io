@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hania Uzair | Software Engineer &amp; AI Researcher</title>
+<meta name="description" content="Portfolio of Hania Uzair, software engineer: Android (Kotlin), C#/ASP.NET, SQL and Firebase.">
+<meta property="og:title" content="Hania Uzair | Software Engineer & AI Researcher">
+<meta property="og:description" content="Android (Kotlin), ASP.NET, SQL and Firebase. Researching LLM code review at NUST.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#c2457a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c2457a'/%3E%3Ctext x='50' y='70' font-size='62' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8fb; --bg2:#fdeef4; --card:#ffffff; --ink:#2a1f2d; --muted:#6f6075;
+    --accent:#c2457a; --accent2:#7a4ee0; --line:#f0dce6;
+    --grad:linear-gradient(135deg,#c2457a,#7a4ee0);
+    --shadow:0 10px 30px rgba(122,78,224,.12);
+  }
+  [data-theme="dark"]{
+    --bg:#16101a; --bg2:#1e1624; --card:#241a2b; --ink:#f5eaf6; --muted:#b9a8c2;
+    --line:#35283e; --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  section{padding:90px 8%}
+  h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+  .eyebrow{color:var(--accent);letter-spacing:3px;font-size:.78rem;font-weight:600;text-transform:uppercase}
+  .title{font-size:2.3rem;margin:6px 0 40px}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 8%;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;align-items:center}
+  .links a{font-size:.9rem;color:var(--muted);transition:.2s}
+  .links a:hover{color:var(--accent)}
+  .theme-btn{background:none;border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+  .burger{display:none;background:none;border:none;font-size:1.6rem;color:var(--ink);cursor:pointer}
+
+  /* HERO */
+  #home{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:120px;background:radial-gradient(circle at 85% 20%,rgba(122,78,224,.18),transparent 45%),radial-gradient(circle at 10% 90%,rgba(194,69,122,.15),transparent 40%)}
+  .hero-text{max-width:560px}
+  .hero-text h1{font-size:3.4rem;margin:10px 0}
+  .typing{font-size:1.4rem;font-weight:500;min-height:2.2rem}
+  .typing b{color:var(--accent)}
+  .cursor{display:inline-block;width:2px;height:1.3rem;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero-text p{color:var(--muted);margin:18px 0 28px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 28px;border-radius:50px;font-weight:500;font-size:.92rem;transition:.25s;display:inline-block}
+  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(194,69,122,.3)}
+  .btn.primary:hover{transform:translateY(-3px)}
+  .btn.ghost{border:1.5px solid var(--accent);color:var(--accent)}
+  .btn.ghost:hover{background:var(--accent);color:#fff}
+  .socials{display:flex;gap:12px;margin-top:30px}
+  .socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.78rem;font-weight:600;color:var(--muted);transition:.25s;background:var(--card)}
+  .socials a:hover{background:var(--grad);color:#fff;transform:translateY(-3px)}
+  .avatar-wrap{position:relative;width:340px;height:340px;flex-shrink:0}
+  .avatar-wrap::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:var(--grad);opacity:.25;animation:spin 14s linear infinite;filter:blur(4px)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avatar{position:absolute;inset:0;border-radius:50%;background:var(--card);border:6px solid var(--card);box-shadow:var(--shadow);display:grid;place-items:center;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .avatar .initials{font-family:'Playfair Display',serif;font-size:6rem;font-weight:700}
+  .chip{position:absolute;background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:30px;font-size:.8rem;font-weight:500;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+  .chip.c1{top:10px;right:-30px}.chip.c2{bottom:50px;left:-40px;animation-delay:1s}.chip.c3{bottom:-10px;right:20px;animation-delay:2s}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  /* ABOUT */
+  #about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:start}
+  .about-grid p{color:var(--muted);margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+  .stat h3{font-size:2rem}
+  .stat span{font-size:.82rem;color:var(--muted)}
+
+  /* SERVICES */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;transition:.3s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--grad);transition:.4s}
+  .card:hover{transform:translateY(-8px)}
+  .card:hover::after{width:100%}
+  .card .num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--accent);opacity:.4}
+  .card h3{font-size:1.25rem;margin:6px 0 10px}
+  .card p{color:var(--muted);font-size:.92rem}
+
+  /* SKILLS */
+  #skills{background:var(--bg2)}
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+  .group{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+  .group h3{font-size:1.2rem;margin-bottom:18px}
+  .bar{margin-bottom:16px}
+  .bar-top{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:6px}
+  .track{height:8px;background:var(--line);border-radius:10px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--grad);border-radius:10px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+  /* TIMELINE */
+  .timeline{position:relative;max-width:760px;margin:auto;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--grad)}
+  .t-item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .t-item::before{content:"";position:absolute;left:-34px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--accent)}
+  .t-item .when{font-size:.78rem;color:var(--accent);font-weight:600;letter-spacing:1px}
+  .t-item h3{font-size:1.15rem;margin:4px 0 2px}
+  .t-item h4{font-weight:500;color:var(--muted);font-size:.92rem;font-family:'Poppins',sans-serif}
+  .t-item p{font-size:.9rem;color:var(--muted);margin-top:8px}
+  #education{background:var(--bg2)}
+
+  /* CONTACT */
+  #contact{text-align:center}
+  .contact-box{max-width:680px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:50px 36px;box-shadow:var(--shadow)}
+  .contact-box h2{font-size:2.1rem;margin-bottom:10px}
+  .contact-box p{color:var(--muted);margin-bottom:26px}
+  .info{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:30px}
+  .info small{display:block;color:var(--accent);letter-spacing:2px;font-size:.7rem;font-weight:600}
+  footer{text-align:center;padding:30px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+  .sub{display:block;color:var(--accent);font-weight:500;font-size:.78rem;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tags span{font-size:.74rem;padding:4px 12px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+  /* progress bar + back to top */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+  #topbtn{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;background:var(--grad);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 20px rgba(194,69,122,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;z-index:60}
+  #topbtn.show{opacity:1;pointer-events:auto;transform:none}
+
+  /* contact form */
+  form{display:grid;gap:14px;text-align:left}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form input,form textarea{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;outline:none;transition:.2s}
+  form input:focus,form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,69,122,.15)}
+  form textarea{min-height:120px;resize:vertical}
+  form button{border:none;cursor:pointer;font-family:inherit;justify-self:center}
+  @media(max-width:600px){form .row{grid-template-columns:1fr}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(34px);transition:.8s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    #home{flex-direction:column-reverse;text-align:center;justify-content:center}
+    .hero-text h1{font-size:2.6rem}.btns,.socials{justify-content:center}
+    .avatar-wrap{width:250px;height:250px}.chip.c1{right:-10px}.chip.c2{left:-10px}
+    .about-grid{grid-template-columns:1fr}
+    .burger{display:block}
+    .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.35s}
+    .links.open{transform:none}
+    section{padding:80px 6%}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<button id="topbtn" aria-label="Back to top">↑</button>
+<nav>
+  <a href="#home" class="logo">H<span>.</span></a>
+  <div class="links" id="links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+    <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <button class="theme-btn" id="theme" aria-label="Toggle theme">🌙</button>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</nav>
+
+<section id="home">
+  <div class="hero-text">
+    <span class="eyebrow">Welcome to my portfolio</span>
+    <h1>Hi, I'm <span class="grad">Hania</span></h1>
+    <div class="typing">I'm a <b id="type"></b><span class="cursor"></span></div>
+    <p>I build reliable software and research LLM-generated code review as an MS student at NUST. I enjoy explaining technical ideas clearly and testing claims with evidence.</p>
+    <div class="btns">
+      <a href="#contact" class="btn primary">Let's Connect</a>
+      <a href="#skills" class="btn ghost">View My Skills</a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/haniUzair" target="_blank" rel="noopener" title="GitHub">GH</a>
+      <a href="https://www.linkedin.com/in/hania-uzair-39691327b" target="_blank" rel="noopener" title="LinkedIn">in</a>
+      <a href="mailto:haniaauzair11@gmail.com" title="Email">@</a>
+    </div>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <!-- To use your photo: add hania.png next to index.html and uncomment the line below -->
+      <!-- <img src="hania.png" alt="Hania Uzair"> -->
+      <span class="initials grad">HU</span>
+    </div>
+    <span class="chip c1">Kotlin</span><span class="chip c2">ASP.NET</span><span class="chip c3">Firebase</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <span class="eyebrow">Get to know me</span>
+      <h2 class="title">A little about me</h2>
+      <p>I'm a Software Engineering graduate from PMAS-Arid Agriculture University, Rawalpindi (2021–2025), and I'm now enrolled in the <strong>MS in Software Engineering at NUST</strong> (since September 2026).</p>
+      <p>I enjoy turning ideas into simple, working products. I've built Android apps using Kotlin, Firebase and the Google Maps API, and web applications using C#, ASP.NET Web Forms and SQL.</p>
+      <p>Alongside building, I'm researching whether few-shot prompting improves LLM-generated code review comments. I'm open to software development and research roles.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><h3 class="grad">4 yrs</h3><span>BS Software Engineering</span></div>
+      <div class="stat"><h3 class="grad">NUST</h3><span>MS from Sep 2026</span></div>
+      <div class="stat"><h3 class="grad">Android</h3><span>Internship experience</span></div>
+      <div class="stat"><h3 class="grad">6+</h3><span>Core technologies</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <span class="eyebrow">What I do</span>
+  <h2 class="title">My Services</h2>
+  <div class="cards">
+    <div class="card reveal"><div class="num">01</div><h3>Android Development</h3><p>Native Android apps with Kotlin and Android Studio, including Firebase backends and Google Maps integration.</p></div>
+    <div class="card reveal"><div class="num">02</div><h3>Web Applications</h3><p>Database-driven websites and systems built with C#, ASP.NET Web Forms and SQL.</p></div>
+    <div class="card reveal"><div class="num">03</div><h3>Database Design</h3><p>Designing schemas, writing SQL queries and keeping data organized, reliable and fast.</p></div>
+    <div class="card reveal"><div class="num">04</div><h3>Software Design</h3><p>Turning requirements into clear, maintainable solutions, from planning to working software.</p></div>
+    <div class="card reveal"><div class="num">05</div><h3>AI &amp; Applied Research</h3><p>Empirical studies on LLM prompting and evaluation, testing claims with evidence.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <span class="eyebrow">My expertise</span>
+  <h2 class="title">Skills &amp; Knowledge</h2>
+  <div class="skill-groups">
+    <div class="group reveal"><h3>Mobile</h3>
+      <div class="bar"><div class="bar-top"><span>Kotlin</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Android Studio</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Google Maps API</span><span>75%</span></div><div class="track"><div class="fill" data-w="75"></div></div></div>
+    </div>
+    <div class="group reveal"><h3>Web &amp; Backend</h3>
+      <div class="bar"><div class="bar-top"><span>C#</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>ASP.NET Web Forms</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Firebase</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+    </div>
+    <div class="group reveal"><h3>Data</h3>
+      <div class="bar"><div class="bar-top"><span>SQL</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+      <div class="bar"><div class="bar-top"><span>Database Design</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+    </div>
+    <div class="group reveal"><h3>Methods &amp; Strengths</h3>
+      <div class="tags" style="margin-top:0"><span>Scrum</span><span>Agile</span><span>Sprints &amp; Backlogs</span><span>Problem Solving</span><span>Teaching &amp; Communication</span><span>Teamwork</span><span>LLM Prompting &amp; Evaluation</span><span>Quick Tool Adoption</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <span class="eyebrow">My work</span>
+  <h2 class="title">Featured Projects</h2>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="num">01</div>
+      <h3>UniGo</h3>
+      <small class="sub">Final Year Project · Campus Commute &amp; Connectivity App</small>
+      <p>An Android app that coordinates campus transport and communication for different user roles, with role-based login on Firebase. I was the sole developer in a two-person team. It delivers live bus tracking (Google Maps API) and real-time notifications, with a modular interface built from Fragments and RecyclerView.</p>
+      <div class="tags"><span>Kotlin</span><span>Firebase</span><span>Google Maps API</span><span>Android Studio</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="num">02</div>
+      <h3>FIR Registration System</h3>
+      <small class="sub">Semester Project · Web Application</small>
+      <p>A secure web-based system for recording official complaints, with server-side validation, error handling and clear user feedback. Secure SQL Server storage with input validation keeps the records reliable.</p>
+      <div class="tags"><span>C#</span><span>ASP.NET Web Forms</span><span>SQL Server</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <span class="eyebrow">My research</span>
+  <h2 class="title">Research</h2>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="num">01</div>
+      <h3>Does Few-Shot Prompting Improve LLM-Generated Code Review Comments?</h3>
+      <small class="sub">Oct 2026 – Present · Group research project, MS Software Engineering (NUST) · Supervisor: Dr Nazia Bibi</small>
+      <p>A small-scale empirical study comparing zero-shot and few-shot prompting across five conditions: zero-shot, 1 or 3 random examples, and 1 or 3 most-similar examples. It uses two generating models, a third-family LLM as judge, 120 test changes from the CodeReviewer dataset, and human raters on a 40-change subset. It reports quality gains against token cost, including null results.</p>
+      <div class="tags"><span>LLMs</span><span>Prompt Engineering</span><span>Code Review</span><span>Empirical Study</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="num">02</div>
+      <h3>Database Concurrency Control Study</h3>
+      <small class="sub">Fall 2026 · Individual course assignment, MS Software Engineering (NUST)</small>
+      <p>Ran a simulator comparing Two-Phase Locking, Optimistic Concurrency Control (OCC) and Multi-Version Concurrency Control (MVCC), and documented in a written report how each behaves under concurrent transactions.</p>
+      <div class="tags"><span>Two-Phase Locking</span><span>OCC</span><span>MVCC</span><span>Databases</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="num">03</div>
+      <h3>Adaptive Rebuild Policy for Dynamic HNSW Vector Indexes</h3>
+      <small class="sub">Group research project · Supervisor: Dr Zeeshan</small>
+      <p>Developed a dual-signal adaptive maintenance policy, using deletion ratio and probe recall, for dynamic vector databases, to prevent 26× p95 latency spikes caused by graph churn. Evaluated across SIFT and synthetic benchmarks over 10 seeds, it cut redundant index rebuilds by 40% (1.80 vs. 3.00 mean rebuilds) while maintaining target recall accuracy.</p>
+      <div class="tags"><span>HNSW</span><span>Vector Databases</span><span>Adaptive Policy</span><span>SIFT</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="num">04</div>
+      <h3>HealOps: Regression-Aware Self-Healing Software with AI Agents</h3>
+      <small class="sub">Group research prototype &amp; empirical study · Supervisor: Dr Rabia Khan · Python</small>
+      <p>An AI-generated patch can pass the existing tests yet still break nearby behavior. This pilot study tests whether extra evidence (replay, boundary cases, metamorphic relations) reduces the acceptance of harmful patches. I built a sandboxed repair runtime with rollback, four acceptance policies and a paired bootstrap analysis. On a small scripted microbenchmark (no live-model trials yet), baseline acceptance admitted 9 harmful patches versus 1 for the full gate.</p>
+      <div class="tags"><span>Program Repair</span><span>AI Agents</span><span>Test Design</span><span>Python</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <span class="eyebrow">My journey</span>
+  <h2 class="title">Education Timeline</h2>
+  <div class="timeline">
+    <div class="t-item reveal"><span class="when">SEP 2026 – PRESENT</span><h3>MS Software Engineering</h3><h4>NUST, Islamabad</h4><p>Currently enrolled: advanced study in software engineering, systems and project-based research.</p></div>
+    <div class="t-item reveal"><span class="when">2021 – 2025</span><h3>BS Software Engineering</h3><h4>PMAS-Arid Agriculture University, Rawalpindi</h4><p>Coursework in OOP, Data Structures &amp; Algorithms, Software Design &amp; Architecture, Database Systems, Web Technologies and Operating Systems.</p><div class="tags"><span>GPA: 3.24</span></div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <span class="eyebrow">My experience</span>
+  <h2 class="title">Where I've Worked</h2>
+  <div class="timeline">
+    <div class="t-item reveal"><span class="when">INTERNSHIP</span><h3>Android Developer Intern</h3><h4>Grace Technologies, Morgah Moor, Rawalpindi</h4><p>Worked within a development team to build user-friendly Android applications in Kotlin, applying modern development practices and acting on team feedback to deliver working features. Gained practical exposure to how a technology organisation plans, builds and delivers a product.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box reveal">
+    <span class="eyebrow">Let's connect</span>
+    <h2>Have an idea? <span class="grad">Let's talk.</span></h2>
+    <p>Whether it's an app idea, a project or an opportunity, I'd love to hear from you.</p>
+    <div class="info">
+      <div><small>EMAIL</small>haniaauzair11@gmail.com</div>
+      <div><small>LOCATION</small>Rawalpindi, Pakistan</div>
+    </div>
+    <form id="cform">
+      <div class="row">
+        <input id="fname" type="text" placeholder="Your name" required>
+        <input id="femail" type="email" placeholder="Your email" required>
+      </div>
+      <input id="fsub" type="text" placeholder="Subject" required>
+      <textarea id="fmsg" placeholder="Your message" required></textarea>
+      <button type="submit" class="btn primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>Designed &amp; created by Hania Uzair · © 2026 All rights reserved.</footer>
+
+<script>
+  // typing effect
+  const words=["Software Engineer","AI Researcher","Android Developer","Problem Solver"];
+  let w=0,c=0,del=false;const el=document.getElementById('type');
+  (function tick(){
+    const word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c===word.length){del=true;return setTimeout(tick,1400)}
+    if(del&&c===0){del=false;w=(w+1)%words.length}
+    c+=del?-1:1;setTimeout(tick,del?45:90);
+  })();
+
+  // reveal + skill bars
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+      io.unobserve(e.target);
+    }
+  }),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+  // scroll progress + back to top
+  const bar=document.getElementById('progress'),top_=document.getElementById('topbtn');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    top_.classList.toggle('show',h.scrollTop>600);
+  },{passive:true});
+  top_.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+  // contact form -> opens the visitor's email app, pre-filled
+  document.getElementById('cform').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('fname').value,m=document.getElementById('femail').value,
+          s=document.getElementById('fsub').value,b=document.getElementById('fmsg').value;
+    location.href='mailto:haniaauzair11@gmail.com?subject='+encodeURIComponent(s)+
+      '&body='+encodeURIComponent(b+'\n\n- '+n+' ('+m+')');
+  });
+
+  // mobile menu
+  const links=document.getElementById('links');
+  document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  // theme toggle
+  const btn=document.getElementById('theme');
+  function setTheme(t){document.documentElement.dataset.theme=t;btn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+  setTheme(saved||'light');
+  btn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+</script>
+</body>
+</html>
